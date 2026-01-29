@@ -1,0 +1,70 @@
+<div class="media-control-panel">
+  <!-- Título principal -->
+  <h1>Media Control Panel</h1>
+  <p style="text-align: center; color: #64748B; margin-bottom: 1.5rem;">
+    Signals · computed · effect (sin RxJS)
+  </p>
+
+  <!-- Sección de tiempo -->
+  <div class="section">
+    <h2>Tiempo</h2>
+    <p style="color: #64748B; margin-bottom: 1rem;">Control de reproducción</p>
+    
+    <div class="time-display">
+      <div class="time-value">{{ displayTime() }}</div>
+    </div>
+
+    <div style="display: flex; gap: 10px; justify-content: center; margin: 1.5rem 0; flex-wrap: wrap;">
+      <button (click)="togglePlay()" class="btn btn--primary">
+        {{ reproduciendo() ? '⏸️ Pausar' : '▶️ Reproducir' }}
+      </button>
+      <button (click)="reiniciarTiempo()" class="btn">
+        🔄 Reiniciar
+      </button>
+      <button (click)="avanzarTiempo()" class="btn">
+        ⏩ +1s
+      </button>
+    </div>
+  </div>
+
+  <!-- Sección de volumen -->
+  <div class="section">
+    <h2>Volumen</h2>
+    <p style="color: #64748B; margin-bottom: 1rem;">0 a 100</p>
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin: 1rem 0; padding: 1rem; background: #F8FAFF; border-radius: 8px; border: 1px solid #E2E8F0;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 2rem;">{{ volumenIcon() }}</span>
+        <span style="color: #64748B;">Volumen actual:</span>
+      </div>
+      <span class="volume-value">{{ volumen() }}%</span>
+    </div>
+
+    <div class="volume-slider">
+      <input 
+        type="range" 
+        min="0" 
+        max="100" 
+        [value]="volumen()"
+        (input)="cambiarVolumen($event)"
+      />
+    </div>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; color: #64748B; font-size: 0.85rem;">
+      <span>0</span>
+      <span>50</span>
+      <span>100</span>
+    </div>
+
+    <button (click)="toggleMute()" class="btn btn--mute" style="width: 100%; margin-top: 1rem; background: {{ muteActivo() ? '#FEF2F2' : '#F1F3FA' }}; color: {{ muteActivo() ? '#DC2626' : '#1E293B' }}; border-color: {{ muteActivo() ? '#FECACA' : '#E2E8F0' }};">
+      {{ muteActivo() ? '🔊 Desmutear' : '🔇 Mute' }}
+    </button>
+    
+    <div class="helper" style="margin-top: 1rem; padding: 1rem; background: #F8FAFF; border-radius: 8px; border-left: 4px solid #6366F1;">
+      <strong style="color: #1E293B;">💡 Mute inteligente:</strong>
+      <p style="margin: 0.5rem 0 0; color: #64748B; font-size: 0.9rem;">
+        El botón de mute guarda el volumen actual y lo restaura al desmutear. Si ajustas el volumen manualmente mientras está muteado, se desactiva automáticamente.
+      </p>
+    </div>
+  </div>
+</div>
